@@ -5,9 +5,9 @@ Author: Neil Lock — CEO, Zinn Digital® Ltd
 Author URI: https://zinndigital.com
 Tags: email marketing, sms, whatsapp, newsletter, woocommerce
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ The connection token, a random install id and short-lived caches. With WooCommer
 Only a shopper who typed their e-mail address at checkout and ticked the box. Zinn® Campaigns sends the reminders, with an unsubscribe link in each, and an order stops them.
 
 == Changelog ==
+
+= 0.3.3 =
+* Tested up to WordPress 7.2.
 
 = 0.3.2 =
 * European Portuguese (pt_PT) translation (ANS-259).
