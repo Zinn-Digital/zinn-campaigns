@@ -270,9 +270,13 @@ msgstr "Zinn Hub® — zatrudniaj ludzi, którzy zajmują się tym zawodowo"
 msgid "Our global freelance marketplace: browse over 10,000 ready-made services from writers, designers, developers and SEOs, or post a project and let them bid."
 msgstr "Nasz globalny rynek freelancerów: przeglądaj ponad 10 000 gotowych usług od autorów tekstów, projektantów, programistów i specjalistów SEO lub opublikuj projekt i pozwól im składać oferty."
 
-#: includes/class-zinn-campaigns-store-events.php:147
+#: includes/class-zinn-campaigns-store-events.php:165
 msgid "Email me offers and reminders, including about items left in my cart. I can unsubscribe at any time."
 msgstr "Przesyłaj mi oferty i przypomnienia pocztą e-mail, w tym o produktach pozostawionych w moim koszyku. Mogę zrezygnować z subskrypcji w dowolnym momencie."
+
+#: includes/class-zinn-campaigns-store-events.php:167
+msgid "Email me offers and updates. I can unsubscribe at any time."
+msgstr "Przesyłaj mi oferty i aktualności przez e-mail. Mogę zrezygnować z subskrypcji w dowolnym momencie."
 
 #: includes/class-zinn-campaigns-updater.php:253
 msgid "See the Zinn Digital® release notes."

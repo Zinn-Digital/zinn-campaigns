@@ -43,8 +43,14 @@ final class Zinn_Campaigns_Store_Events {
 	/** User meta: when a signed-in shopper last ticked the box (ISO 8601 UTC). */
 	public const USER_CONSENT_META = 'zinn_campaigns_email_consent_at';
 
-	/** The wording version; bump it whenever label() changes. */
-	public const WORDING_V = '1';
+	/**
+	 * The wording version; bump it whenever label() changes, and keep every earlier wording in
+	 * wording() so a tick made before the change is still recorded with the words it was made on.
+	 */
+	public const WORDING_V = '2';
+
+	/** Option: when each wording version first ran on this site (version => Y-m-d H:i:s UTC). */
+	public const WORDING_OPTION = 'zinn_campaigns_wording_since';
 
 	/** Action Scheduler hook: the abandoned-cart sweep. */
 	public const SWEEP_HOOK = 'zinn_campaigns_cart_sweep';
@@ -93,6 +99,7 @@ final class Zinn_Campaigns_Store_Events {
 	public static function register(): void {
 		add_action( self::SEND_HOOK, array( self::class, 'deliver' ), 10, 2 );
 		add_action( self::SWEEP_HOOK, array( self::class, 'sweep' ) );
+		self::note_wording();
 		if ( ! self::active() ) {
 			return;
 		}
@@ -144,7 +151,61 @@ final class Zinn_Campaigns_Store_Events {
 	 * The opt-in label, translated. Bump WORDING_V when it changes.
 	 */
 	public static function label(): string {
-		return __( 'Email me offers and reminders, including about items left in my cart. I can unsubscribe at any time.', 'zinn-campaigns' );
+		return self::wording( self::WORDING_V );
+	}
+
+	/**
+	 * The words of one wording version, translated. Every version stays here for good: it is the
+	 * consent evidence for the ticks made while it was shown.
+	 *
+	 * @param string $version A WORDING_V value.
+	 */
+	public static function wording( string $version ): string {
+		if ( '1' === $version ) {
+			return __( 'Email me offers and reminders, including about items left in my cart. I can unsubscribe at any time.', 'zinn-campaigns' );
+		}
+		return __( 'Email me offers and updates. I can unsubscribe at any time.', 'zinn-campaigns' );
+	}
+
+	/**
+	 * Records when this wording version first ran here. A site that ticked boxes before the
+	 * record existed did so on wording 1, so the first record also dates wording 1 from the start.
+	 */
+	public static function note_wording(): void {
+		$since = get_option( self::WORDING_OPTION, array() );
+		$since = is_array( $since ) ? $since : array();
+		if ( isset( $since[ self::WORDING_V ] ) ) {
+			return;
+		}
+		if ( array() === $since && '1' !== self::WORDING_V ) {
+			$since['1'] = '1970-01-01 00:00:00';
+		}
+		$since[ self::WORDING_V ] = gmdate( 'Y-m-d H:i:s' );
+		update_option( self::WORDING_OPTION, $since, true );
+	}
+
+	/**
+	 * The wording version shown when a box was ticked: the newest version that was already
+	 * running at that moment (the current one when nothing is recorded).
+	 *
+	 * @param string $captured_at When the box was ticked (any strtotime() form with a zone).
+	 */
+	public static function wording_version_at( string $captured_at ): string {
+		$since = get_option( self::WORDING_OPTION, array() );
+		$at    = strtotime( $captured_at );
+		if ( ! is_array( $since ) || array() === $since || false === $at ) {
+			return self::WORDING_V;
+		}
+		$found = '';
+		$from  = PHP_INT_MIN;
+		foreach ( $since as $version => $first ) {
+			$t = strtotime( (string) $first . ' UTC' );
+			if ( false !== $t && $t <= $at && $t >= $from ) {
+				$found = (string) $version;
+				$from  = $t;
+			}
+		}
+		return '' === $found ? self::WORDING_V : $found;
 	}
 
 	/**
@@ -671,12 +732,14 @@ final class Zinn_Campaigns_Store_Events {
 	 * @return array<string, mixed>
 	 */
 	public static function consent_block( string $captured_at ): array {
+		// The words the shopper ticked, not today's: a tick made before an upgrade keeps its wording.
+		$version = self::wording_version_at( $captured_at );
 		return array(
 			'ticked'          => true,
 			'channel'         => 'email',
 			'captured_at'     => $captured_at,
-			'wording_version' => self::WORDING_V,
-			'wording'         => self::label(),
+			'wording_version' => $version,
+			'wording'         => self::wording( $version ),
 		);
 	}
 

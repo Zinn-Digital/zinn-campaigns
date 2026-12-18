@@ -7,7 +7,7 @@ Tags: email marketing, sms, whatsapp, newsletter, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ Connect your site to Zinn® Campaigns for email, SMS and WhatsApp marketing, wit
 * **Double opt-in sign-up forms on any page.** Add the "Zinn® Campaigns sign-up form" block (in the Zinn Digital® category of the block inserter) or the `[zinn_campaigns_form id="…"]` shortcode. The form shows your Zinn® Campaigns form's own title, text and consent sentence, with an unticked box the visitor must tick. Zinn® Campaigns then sends one confirmation e-mail, and only people who click it join your list.
 * **Spam protection without a cookie or a captcha.** A hidden field and a signed, time-limited form token stop most bots, and forms keep working on cached pages.
 * **Shows what your plan includes.** The Zinn® Campaigns screen shows whether your account includes Pro. You get Pro free with any paid Zinn® Campaigns plan; Pro is a separate add-on you download from your Zinn® dashboard.
-* **A WooCommerce checkout opt-in box, and store events for your account.** The checkout shows an unticked box: "Email me offers and reminders, including about items left in my cart." The plugin reports orders to Zinn® Campaigns, and only for a shopper who ticked the box it also reports the payment and a cart left unpaid for an hour (once, with a link that brings the shopper back to a refilled cart). Every field sent is listed under External services below.
+* **A WooCommerce checkout opt-in box, and store events for your account.** The checkout shows an unticked box: "Email me offers and updates." The plugin reports orders to Zinn® Campaigns, and only for a shopper who ticked the box it also reports the payment and a cart left unpaid for an hour (once, with a link that brings the shopper back to a refilled cart). Every field sent is listed under External services below.
 * **Works with multilingual sites.** The site's languages are read from Tranzly, WPML or Polylang (or the site language) and reported to Zinn® Campaigns.
 
 = Source code =
@@ -81,6 +81,9 @@ The connection token, a random install id and short-lived caches. With WooCommer
 Only the cart of a shopper who typed their e-mail address at checkout and ticked the box. A cart without that tick is never sent.
 
 == Changelog ==
+
+= 0.3.5 =
+* Checkout opt-in box now reads "Email me offers and updates." Ticks made before the update keep the words they were made on as their consent record.
 
 = 0.3.4 =
 * Readme: the feature list describes the WooCommerce checkout opt-in box and the store events the plugin reports; it no longer lists store reminder flows.
