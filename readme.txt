@@ -7,7 +7,7 @@ Tags: email marketing, sms, whatsapp, newsletter, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.3
+Stable tag: 0.3.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ Connect your site to Zinn® Campaigns for email, SMS and WhatsApp marketing, wit
 * **Double opt-in sign-up forms on any page.** Add the "Zinn® Campaigns sign-up form" block (in the Zinn Digital® category of the block inserter) or the `[zinn_campaigns_form id="…"]` shortcode. The form shows your Zinn® Campaigns form's own title, text and consent sentence, with an unticked box the visitor must tick. Zinn® Campaigns then sends one confirmation e-mail, and only people who click it join your list.
 * **Spam protection without a cookie or a captcha.** A hidden field and a signed, time-limited form token stop most bots, and forms keep working on cached pages.
 * **Shows what your plan includes.** The Zinn® Campaigns screen shows whether your account includes Pro. You get Pro free with any paid Zinn® Campaigns plan; Pro is a separate add-on you download from your Zinn® dashboard.
-* **Abandoned-cart, browse and recovery flows for WooCommerce.** The checkout shows an unticked box: "Email me offers and reminders, including about items left in my cart." Only a shopper who ticks it is sent to Zinn® Campaigns for a reminder. A cart left unpaid for an hour is reported once (Zinn® Campaigns then sends the reminders on the schedule you set there), a reminder link brings the shopper back to a refilled cart, and an order ends the reminders.
+* **A WooCommerce checkout opt-in box, and store events for your account.** The checkout shows an unticked box: "Email me offers and reminders, including about items left in my cart." The plugin reports orders to Zinn® Campaigns, and only for a shopper who ticked the box it also reports the payment and a cart left unpaid for an hour (once, with a link that brings the shopper back to a refilled cart). Every field sent is listed under External services below.
 * **Works with multilingual sites.** The site's languages are read from Tranzly, WPML or Polylang (or the site language) and reported to Zinn® Campaigns.
 
 = Source code =
@@ -76,11 +76,14 @@ No. Zinn® Campaigns sends them a confirmation e-mail first, and they join your 
 
 The connection token, a random install id and short-lived caches. With WooCommerce, the plugin also keeps a small table of open checkout carts (e-mail address, first name, cart total, a random cart id and whether the box was ticked) so it can tell when one is abandoned; rows are removed 30 days after their last change and the table is deleted when you uninstall. Sign-ups are not stored on your site.
 
-= Who gets an abandoned-cart reminder? =
+= Which unpaid carts are reported to Zinn® Campaigns? =
 
-Only a shopper who typed their e-mail address at checkout and ticked the box. Zinn® Campaigns sends the reminders, with an unsubscribe link in each, and an order stops them.
+Only the cart of a shopper who typed their e-mail address at checkout and ticked the box. A cart without that tick is never sent.
 
 == Changelog ==
+
+= 0.3.4 =
+* Readme: the feature list describes the WooCommerce checkout opt-in box and the store events the plugin reports; it no longer lists store reminder flows.
 
 = 0.3.3 =
 * Tested up to WordPress 7.2.
@@ -110,7 +113,7 @@ Only a shopper who typed their e-mail address at checkout and ticked the box. Zi
 == Upgrade Notice ==
 
 = 0.2.0 =
-Adds abandoned-cart, browse and recovery events for WooCommerce, with a checkout opt-in box.
+Adds a WooCommerce checkout opt-in box and store events (orders, payments, unpaid carts).
 
 = 0.1.0 =
 First release.
