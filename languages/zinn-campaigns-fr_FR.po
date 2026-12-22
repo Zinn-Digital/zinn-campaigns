@@ -38,6 +38,7 @@ msgstr "https://zinndigital.com"
 #: includes/class-zinn-campaigns-admin.php:39
 #: includes/class-zinn-campaigns-admin.php:209
 #: includes/class-zinn-campaigns-admin.php:228
+#: includes/class-zinn-campaigns-promo.php:665
 msgid "Zinn® Campaigns"
 msgstr "Zinn® Campaigns"
 
@@ -254,21 +255,89 @@ msgstr "Hébergement Zinn® pour WordPress"
 msgid "LiteSpeed, daily backups, free migration and a control panel built for people who run more than one site."
 msgstr "LiteSpeed, sauvegardes quotidiennes, migration gratuite et un panneau de configuration conçu pour les personnes qui gèrent plusieurs sites."
 
-#: includes/class-zinn-campaigns-promo.php:569
-msgid "The Zinn® marketplace"
-msgstr "La place de marché Zinn®"
+#: includes/class-zinn-campaigns-promo.php:572
+msgid "Zinn Hub®: buy and sell websites"
+msgstr "Zinn Hub® : achetez et vendez des sites web"
 
-#: includes/class-zinn-campaigns-promo.php:570
-msgid "Buy and sell established sites, domains and link placements, with the money held safely until both sides are happy."
-msgstr "Achetez et vendez des sites établis, des domaines et des placements de liens, l’argent étant conservé en toute sécurité jusqu’à ce que les deux parties soient satisfaites."
+#: includes/class-zinn-campaigns-promo.php:573
+msgid "Buy and sell established websites, online businesses and domains on Zinn Hub®."
+msgstr "Achetez et vendez des sites web établis, des entreprises en ligne et des domaines sur Zinn Hub®."
 
-#: includes/class-zinn-campaigns-promo.php:617
+#: includes/class-zinn-campaigns-promo.php:620
 msgid "Zinn Hub® — hire people who do this for a living"
 msgstr "Zinn Hub® — embauchez des personnes dont c’est le métier"
 
-#: includes/class-zinn-campaigns-promo.php:618
+#: includes/class-zinn-campaigns-promo.php:621
 msgid "Our global freelance marketplace: browse over 10,000 ready-made services from writers, designers, developers and SEOs, or post a project and let them bid."
 msgstr "Notre place de marché freelance mondiale : parcourez plus de 10 000 services prêts à l’emploi proposés par des rédacteurs, des designers, des développeurs et des experts SEO, ou publiez un projet et laissez-les faire leurs offres."
+
+#: includes/class-zinn-campaigns-promo.php:650
+msgid "SEO Autopilot: done-for-you SEO"
+msgstr "Pilote automatique SEO : votre SEO géré pour vous"
+
+#: includes/class-zinn-campaigns-promo.php:651
+msgid "Listings, guest posts, links and monthly reports, handled for you."
+msgstr "Annonces, articles d’invités, liens et rapports mensuels, gérés pour vous."
+
+#: includes/class-zinn-campaigns-promo.php:655
+msgid "AI visibility monitoring"
+msgstr "Surveillance de la visibilité par l’IA"
+
+#: includes/class-zinn-campaigns-promo.php:656
+msgid "See whether ChatGPT, Gemini and other AI assistants recommend your site, and what to fix."
+msgstr "Voyez si ChatGPT, Gemini et d’autres assistants IA recommandent votre site, et ce qu’il faut corriger."
+
+#: includes/class-zinn-campaigns-promo.php:660
+msgid "RankLume SEO Autopilot"
+msgstr "Pilote automatique SEO RankLume"
+
+#: includes/class-zinn-campaigns-promo.php:661
+msgid "Done-for-you SEO and AI visibility: listings, links and AI mentions. Any niche welcome."
+msgstr "SEO et visibilité IA clé en main : inscriptions, liens et mentions dans l’IA. Tout secteur d’activité est le bienvenu."
+
+#: includes/class-zinn-campaigns-promo.php:666
+msgid "AI email, SMS and WhatsApp campaigns, each contact in their own language at their best hour."
+msgstr "Campagnes par IA par e-mail, SMS et WhatsApp, chaque contact dans sa langue et à sa meilleure heure."
+
+#: includes/class-zinn-campaigns-promo.php:670
+msgid "Zinn® Social"
+msgstr "Zinn® Social"
+
+#: includes/class-zinn-campaigns-promo.php:671
+msgid "Plan, write and publish posts to every social network from one calendar, with AI."
+msgstr "Planifiez, rédigez et publiez des articles sur chaque réseau social depuis un calendrier unique, grâce à l’IA."
+
+#: includes/class-zinn-campaigns-promo.php:675
+msgid "Zinn® Deploy"
+msgstr "Zinn® Deploy"
+
+#: includes/class-zinn-campaigns-promo.php:676
+msgid "Free app hosting: deploy a Git repo or container to a live HTTPS address with your own domain."
+msgstr "Hébergement d’application gratuit : déployez un dépôt Git ou un conteneur vers une adresse HTTPS active avec votre propre domaine."
+
+#: includes/class-zinn-campaigns-promo.php:680
+msgid "Zinn® cloud servers"
+msgstr "Serveurs cloud Zinn®"
+
+#: includes/class-zinn-campaigns-promo.php:681
+msgid "Cloud servers with root access, a firewall and DDoS protection."
+msgstr "Serveurs cloud avec accès root, pare-feu et protection anti-DDoS."
+
+#: includes/class-zinn-campaigns-promo.php:685
+msgid "Zinn® domains"
+msgstr "Domaines Zinn®"
+
+#: includes/class-zinn-campaigns-promo.php:686
+msgid "Register and transfer domains, with DNS managed in the same place."
+msgstr "Enregistrez et transférez des domaines, avec la gestion DNS au même endroit."
+
+#: includes/class-zinn-campaigns-promo.php:690
+msgid "Best Launch Directories"
+msgstr "Meilleurs répertoires de lancement"
+
+#: includes/class-zinn-campaigns-promo.php:691
+msgid "Every launch directory in one table, with Domain Rating, traffic, pricing and link type."
+msgstr "Chaque annuaire de lancement dans un seul tableau, avec Domain Rating, trafic, tarifs et type de lien."
 
 #: includes/class-zinn-campaigns-store-events.php:165
 msgid "Email me offers and reminders, including about items left in my cart. I can unsubscribe at any time."

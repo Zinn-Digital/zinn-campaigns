@@ -7,7 +7,7 @@ Tags: email marketing, sms, whatsapp, newsletter, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.6
+Stable tag: 0.3.8
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,12 @@ The connection token, a random install id and short-lived caches. With WooCommer
 Only the cart of a shopper who typed their e-mail address at checkout and ticked the box. A cart without that tick is never sent.
 
 == Changelog ==
+
+= 0.3.8 =
+* The AI visibility link in the Zinn® panel now goes straight to its page.
+
+= 0.3.7 =
+* The Zinn® panel lists our other products (SEO Autopilot, AI visibility, RankLume, Zinn® Campaigns, Zinn® Social, Zinn® Deploy, cloud servers, domains, Best Launch Directories) and the Zinn Hub® offer is named for the page it opens: buy and sell websites.
 
 = 0.3.6 =
 * The marketplace offer in the Zinn® panel now opens Zinn Hub®, where the marketplace lives.
