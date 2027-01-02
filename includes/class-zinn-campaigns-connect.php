@@ -148,6 +148,7 @@ final class Zinn_Campaigns_Connect {
 		Zinn_Campaigns_Api::set_token( (string) $body['token'] );
 		delete_transient( Zinn_Campaigns_Admin::STATUS_CACHE );
 		Zinn_Campaigns_Plan::forget();
+		Zinn_Campaigns_Forms::forget();
 		wp_safe_redirect( self::page_url( array( 'zc_notice' => 'connected' ) ) );
 		exit;
 	}
@@ -166,6 +167,7 @@ final class Zinn_Campaigns_Connect {
 		Zinn_Campaigns_Api::set_token( '' );
 		delete_transient( Zinn_Campaigns_Admin::STATUS_CACHE );
 		Zinn_Campaigns_Plan::forget();
+		Zinn_Campaigns_Forms::forget();
 		wp_safe_redirect( self::page_url( array( 'zc_notice' => 'disconnected' ) ) );
 		exit;
 	}

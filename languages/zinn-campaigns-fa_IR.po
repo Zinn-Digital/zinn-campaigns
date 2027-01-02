@@ -364,3 +364,7 @@ msgstr "به‌روزرسانی از سرویس به‌روزرسانی Zinn® (
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "به‌روزرسانی بارگیری‌شده در بررسی یکپارچگی ناموفق بود و نصب نشد."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "ثبت‌نام شما انجام نشد. لطفاً فرم را یک بار دیگر تکمیل کنید."

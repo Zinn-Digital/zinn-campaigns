@@ -364,3 +364,7 @@ msgstr "ບໍ່ສາມາດດາວໂຫຼດການອັບເດດ
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "ການອັບເດດທີ່ດາວໂຫຼດມາບໍ່ຜ່ານການກວດສອບຄວາມຖືກຕ້ອງສົມບູນ ແລະ ບໍ່ໄດ້ຖືກຕິດຕັ້ງ."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "ການລົງທະບຽນຂອງທ່ານບໍ່ສຳເລັດ. ກະລຸນາຕື່ມແບບຟອມອີກຄັ້ງ."

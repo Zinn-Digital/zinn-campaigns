@@ -364,3 +364,7 @@ msgstr "تازه کول د Zinn® د تازه کولو له خدمت (%s) څخه
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "ښکته شوی تازه والی د بشپړتیا په کتنه کې ناکام شو او ونه لګول شو."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "ستاسو ثبت نام ونه شو. مهرباني وکړئ فورمه یو ځل بیا ډکه کړئ."

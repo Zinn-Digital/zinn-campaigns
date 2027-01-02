@@ -364,3 +364,7 @@ msgstr "Zinn® шинэчлэлтийн үйлчилгээнээс (%s) шинэ
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Татаж авсан шинэчлэл бүрэн бүтэн байдлын шалгалтад тэнцээгүй тул суулгагдсангүй."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Таны бүртгэл амжилтгүй боллоо. Маягтыг дахин нэг удаа бөглөнө үү."

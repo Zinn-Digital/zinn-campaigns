@@ -364,3 +364,7 @@ msgstr "ዝማኔውን ከZinn® የማዘመን አገልግሎት (%s) ማው
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "የወረደው ማዘመኛ የታማኝነት ማረጋገጫውን ማለፍ አልቻለም እና አልተጫነም።"
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "ምዝገባዎ አልተሳካም። እባክዎ ቅጹን እንደገና ይሙሉበት።"

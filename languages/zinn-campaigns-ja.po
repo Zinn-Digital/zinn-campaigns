@@ -364,3 +364,7 @@ msgstr "Zinn® の更新サービス (%s) から更新をダウンロードで�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "ダウンロードされた更新プログラムは整合性チェックに失敗したため、インストールされませんでした。"
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "サインアップを完了できませんでした。もう一度フォームに入力してください。"

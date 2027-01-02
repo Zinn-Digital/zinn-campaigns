@@ -364,3 +364,7 @@ msgstr "Թարմացումը չհաջողվեց ներբեռնել Zinn® թար
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Ներբեռնված թարմացումը չի անցել ամբողջականության ստուգումը և չի տեղադրվել:"
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Ձեր գրանցումը չհաջողվեց։ Խնդրում ենք լրացնել ձևաթուղթը ևս մեկ անգամ։"

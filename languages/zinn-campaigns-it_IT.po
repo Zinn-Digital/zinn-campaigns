@@ -364,3 +364,7 @@ msgstr "Impossibile scaricare l'aggiornamento dal servizio di aggiornamento di Z
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "L'aggiornamento scaricato non ha superato il controllo di integrità e non è stato installato."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "La tua registrazione non è andata a buon fine. Per favore compila di nuovo il modulo."

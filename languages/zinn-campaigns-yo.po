@@ -364,3 +364,7 @@ msgstr "Kò le ṣe igbasilẹ imudojuiwọn naa lati iṣẹ imudojuiwọn Zinn
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Ìmúdójúìwọ̀n tí a gbàsílẹ̀ kùnà ìdánwò pipe rẹ̀, a kò sì fi sí i."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Iforukọsilẹ rẹ ko kọja. Jọwọ tun fọọmu naa fọwọsi lẹẹkan si."

@@ -364,3 +364,7 @@ msgstr "Không thể tải xuống bản cập nhật từ dịch vụ cập nh�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Bản cập nhật đã tải xuống không vượt qua được bước kiểm tra tính toàn vẹn và chưa được cài đặt."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Đăng ký của bạn không thành công. Vui lòng điền lại vào biểu mẫu một lần nữa."

@@ -364,3 +364,7 @@ msgstr "Ažuriranje se nije moglo preuzeti s usluge ažuriranja za Zinn® (%s). 
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Preuzeto ažuriranje nije prošlo provjeru cjelovitosti i nije instalirano."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Vaša registracija nije uspjela. Molimo ispunite obrazac još jednom."

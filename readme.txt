@@ -7,7 +7,7 @@ Tags: email marketing, sms, whatsapp, newsletter, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.9
+Stable tag: 0.3.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,9 @@ The connection token, a random install id and short-lived caches. With WooCommer
 Only the cart of a shopper who typed their e-mail address at checkout and ticked the box. A cart without that tick is never sent.
 
 == Changelog ==
+
+= 0.3.10 =
+* A sign-up from a page your cache kept for days now arrives, and the visitor always sees whether it went through. Visitors return to the page they were on, and your pages are drawn again after you connect.
 
 = 0.3.9 =
 * The Zinn® Deploy line in our product list says what is free: your first app.

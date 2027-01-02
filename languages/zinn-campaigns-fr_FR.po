@@ -364,3 +364,7 @@ msgstr "La mise à jour n’a pas pu être téléchargée depuis le service de m
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "La mise à jour téléchargée n’a pas passé le contrôle d’intégrité et n’a pas été installée."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Votre inscription n’a pas abouti. Veuillez remplir à nouveau le formulaire."

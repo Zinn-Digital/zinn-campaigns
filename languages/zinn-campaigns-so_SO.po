@@ -364,3 +364,7 @@ msgstr "Cusbooneysiinta lagama soo dejisan karin adeegga cusbooneysiinta ee Zinn
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Cusboonaysiinta la soo dejiyay kuma guulaysan hubinta saxnimada lamana rakibin."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Isku-diiwaangelintaadu ma guulaysan. Fadlan foomka mar kale buuxi."

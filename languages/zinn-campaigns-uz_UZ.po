@@ -364,3 +364,7 @@ msgstr "Yangilanishni Zinn® yangilash xizmatidan (%s) yuklab boʻlmadi. Bir nec
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Yuklab olingan yangilanish yaxlitlik tekshiruvidan o‘tmadi va o‘rnatilmadi."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Roʻyxatdan oʻtishingiz amalga oshmadi. Iltimos, shaklni yana bir bor toʻldiring."

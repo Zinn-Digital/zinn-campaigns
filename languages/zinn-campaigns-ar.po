@@ -364,3 +364,7 @@ msgstr "تعذر تنزيل التحديث من خدمة تحديث Zinn® (%s).
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "فشل التحديث الذي تم تنزيله في فحص السلامة ولم يتم تثبيته."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "لم تكتمل عملية التسجيل الخاصة بك. يرجى ملء النموذج مرة أخرى."

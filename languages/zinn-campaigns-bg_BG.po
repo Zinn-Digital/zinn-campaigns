@@ -364,3 +364,7 @@ msgstr "Обновяването не можа да бъде изтеглено 
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Изтегленото обновление не премина проверката за цялост и не беше инсталирано."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Вашата регистрация не беше успешна. Моля, попълнете формуляра още веднъж."

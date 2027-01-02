@@ -364,3 +364,7 @@ msgstr "无法从 Zinn® 更新服务（%s）下载更新。请在几分钟后�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "下载的更新未通过完整性检查，未被安装。"
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "您的注册未能成功。请再次填写表格。"

@@ -364,3 +364,7 @@ msgstr "Навсозиро аз хадамоти навсозии Zinn® (%s) б
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Навсозии боргиришуда аз санҷиши беайбӣ нагузашт ва насб нашуд."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Қайди шумо анҷом наёфт. Лутфан варақро бори дигар пур кунед."

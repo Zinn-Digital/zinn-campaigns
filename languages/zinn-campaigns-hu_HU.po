@@ -364,3 +364,7 @@ msgstr "A frissítést nem sikerült letölteni a(z) Zinn® frissítési szolgá
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "A letöltött frissítés nem felelt meg az integritás-ellenőrzésen, és nem került telepítésre."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "A regisztráció nem sikerült. Kérjük, töltse ki az űrlapot még egyszer."

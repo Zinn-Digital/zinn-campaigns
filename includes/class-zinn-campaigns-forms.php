@@ -43,11 +43,26 @@ final class Zinn_Campaigns_Forms {
 	/** Cached list of the account's forms (ten minutes). */
 	public const CACHE = 'zinn_campaigns_forms';
 
+	/** The last list Zinn® really answered: shown when Zinn® cannot be reached for a moment. */
+	public const LAST = 'zinn_campaigns_forms_last';
+
 	/** A real person takes at least this long to type an address (seconds). */
 	public const MIN_AGE = 2;
 
-	/** A drawn form stays valid this long (seconds), so a cached page keeps working for a day. */
-	public const MAX_AGE = DAY_IN_SECONDS;
+	/**
+	 * A drawn form stays valid this long (seconds). ⛔ Longer than page caches keep a page: Zinn® Cache
+	 * keeps one for 7 days by default and 30 in its longest ready-made setting, and a CDN or browser
+	 * adds its own time on top. It was one day, and every sign-up from an older cached page was lost.
+	 * A page kept longer still (by hand, or by a cache that never ends) costs the visitor a second
+	 * press, not the sign-up: the answer page is never cached, so its form is always fresh.
+	 */
+	public const MAX_AGE = 45 * DAY_IN_SECONDS;
+
+	/** The address argument naming the form a visitor just sent. */
+	public const ARG = 'zc_form';
+
+	/** The address argument saying that sign-up did not go through. */
+	public const RETRY = 'zc_retry';
 
 	/**
 	 * Hooks.
@@ -91,8 +106,38 @@ final class Zinn_Campaigns_Forms {
 				);
 			}
 		}
+		if ( 200 === $code ) {
+			update_option( self::LAST, $forms, false );
+		} elseif ( 0 === $code || 429 === $code || $code >= 500 ) {
+			// ⛔ Never an empty list for an outage: a page drawn in that minute would be cached
+			// without its form for days.
+			$last  = get_option( self::LAST, array() );
+			$forms = is_array( $last ) ? $last : array();
+		}
 		set_transient( self::CACHE, $forms, 200 === $code ? 10 * MINUTE_IN_SECONDS : MINUTE_IN_SECONDS );
 		return $forms;
+	}
+
+	/**
+	 * Forget every copy of the list (the site was connected to, or disconnected from, an account:
+	 * the old account's forms must not come back in an outage) and draw the pages again.
+	 */
+	public static function forget(): void {
+		delete_option( self::LAST );
+		self::redraw();
+	}
+
+	/**
+	 * Ask for the list afresh and have the site's page cache draw its pages again (also after a
+	 * changed popup): a cached page would go on without the form, or with one that no longer works.
+	 * ⛔ The last known list stays, or an outage in that minute would draw every page without it.
+	 */
+	public static function redraw(): void {
+		delete_transient( self::CACHE );
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the caches' own public hooks; nothing happens without them.
+		do_action( 'zinn_cache_purge_all' );
+		do_action( 'litespeed_purge_all' );
+		// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
 
 	/**
@@ -237,6 +282,17 @@ final class Zinn_Campaigns_Forms {
 	}
 
 	/**
+	 * This page answers one visitor: no page cache may keep it. Otherwise the next visitor would be
+	 * thanked for nothing, or be given a form as old as the one that was just refused.
+	 */
+	private static function keep_out_of_caches(): void {
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- the name every page cache reads.
+		}
+		do_action( 'litespeed_control_set_nocache', 'zinn campaigns form answer' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- LiteSpeed Cache's own public hook.
+	}
+
+	/**
 	 * The form markup. Nothing for visitors until the site is connected and the form exists (an
 	 * administrator sees why instead).
 	 *
@@ -251,16 +307,25 @@ final class Zinn_Campaigns_Forms {
 			return '';
 		}
 		$ts = time();
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only: which fixed sentence to show after the redirect.
-		$done   = isset( $_GET['zc_form'] ) && sanitize_key( wp_unslash( $_GET['zc_form'] ) ) === $form['id'];
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- display only: which fixed sentence to show after the redirect.
+		$sent  = isset( $_GET[ self::ARG ] ) && self::clean_id( sanitize_text_field( wp_unslash( (string) $_GET[ self::ARG ] ) ) ) === $form['id'];
+		$retry = $sent && isset( $_GET[ self::RETRY ] );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		$done = $sent && ! $retry;
+		if ( $sent ) {
+			self::keep_out_of_caches();
+		}
 		$button = '' !== $form['button_label'] ? $form['button_label'] : __( 'Sign up', 'zinn-campaigns' );
-		$html   = '<form class="zinn-campaigns-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
+		$html   = '<form class="zinn-campaigns-form" id="' . esc_attr( self::anchor( $form['id'] ) ) . '" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		if ( '' !== $form['title'] ) {
 			$html .= '<p class="zinn-campaigns-form__title"><strong>' . esc_html( $form['title'] ) . '</strong></p>';
 		}
 		if ( $done ) {
 			$html .= '<p class="zinn-campaigns-form__done" role="status">' . esc_html__( 'Thank you. Check your inbox and click the link in our e-mail to confirm.', 'zinn-campaigns' ) . '</p></form>';
 			return $html;
+		}
+		if ( $retry ) {
+			$html .= '<p class="zinn-campaigns-form__error" role="alert">' . esc_html__( 'Your sign-up did not go through. Please fill in the form once more.', 'zinn-campaigns' ) . '</p>';
 		}
 		if ( '' !== $form['intro'] ) {
 			$html .= '<p>' . esc_html( $form['intro'] ) . '</p>';
@@ -271,7 +336,7 @@ final class Zinn_Campaigns_Forms {
 		$html .= '<input type="hidden" name="zc_form" value="' . esc_attr( $form['id'] ) . '" />';
 		$html .= '<input type="hidden" name="zc_ts" value="' . esc_attr( (string) $ts ) . '" />';
 		$html .= '<input type="hidden" name="zc_token" value="' . esc_attr( self::token( $form['id'], $ts ) ) . '" />';
-		$html .= '<input type="hidden" name="zc_page" value="' . esc_attr( (string) get_permalink() ) . '" />';
+		$html .= '<input type="hidden" name="zc_page" value="' . esc_attr( self::page_url() ) . '" />';
 		if ( is_user_logged_in() ) {
 			$html .= wp_nonce_field( self::ACTION, self::NONCE, false, false );
 		}
@@ -292,10 +357,79 @@ final class Zinn_Campaigns_Forms {
 	public static function handle_signed_in(): void {
 		$nonce = isset( $_POST[ self::NONCE ] ) ? sanitize_text_field( wp_unslash( (string) $_POST[ self::NONCE ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- this IS the nonce, verified next.
 		if ( ! current_user_can( 'read' ) || false === wp_verify_nonce( $nonce, self::ACTION ) ) {
-			wp_safe_redirect( home_url( '/' ) );
-			exit;
+			self::send_back( false );
 		}
 		self::handle();
+	}
+
+	/**
+	 * A form id as posted or read from the address: its own mixed-case letters, nothing else.
+	 *
+	 * ⛔ Never `sanitize_key()`: it lowercases, and then no form ever recognises its own id.
+	 *
+	 * @param string $raw The value received.
+	 */
+	public static function clean_id( string $raw ): string {
+		return (string) preg_replace( '/[^A-Za-z0-9_-]/', '', $raw );
+	}
+
+	/**
+	 * The form's place on the page, so the visitor lands on the answer and not on the page's top.
+	 *
+	 * @param string $form_id The form's public id.
+	 */
+	public static function anchor( string $form_id ): string {
+		return 'zinn-campaigns-form-' . $form_id;
+	}
+
+	/**
+	 * The address of the page being drawn. ⛔ `get_permalink()` only on a single post or page:
+	 * anywhere else (home page, shop, archive, search) it names one of the posts listed there.
+	 */
+	public static function page_url(): string {
+		if ( is_singular() ) {
+			return (string) get_permalink( get_queried_object_id() );
+		}
+		global $wp;
+		$path = isset( $wp->request ) ? (string) $wp->request : '';
+		if ( '' !== $path ) {
+			return home_url( user_trailingslashit( '/' . $path ) );
+		}
+		$query = isset( $wp->query_string ) ? (string) $wp->query_string : '';
+		return '' === $query ? home_url( '/' ) : home_url( '/?' . $query );
+	}
+
+	/**
+	 * Send the visitor back to the page they were on, with the answer. The browser's own word for
+	 * that page comes first (it knows the language and the exact address), then the form's.
+	 *
+	 * @param bool $sent Whether Zinn® took the sign-up.
+	 */
+	private static function send_back( bool $sent ): void {
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- where to go back to, validated against this site's own host.
+		$form_id = isset( $_POST[ self::ARG ] ) ? self::clean_id( sanitize_text_field( wp_unslash( (string) $_POST[ self::ARG ] ) ) ) : '';
+		$page    = isset( $_POST['zc_page'] ) ? esc_url_raw( wp_unslash( (string) $_POST['zc_page'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+		wp_safe_redirect( self::return_url( $form_id, $page, (string) wp_get_referer(), $sent ) );
+		exit;
+	}
+
+	/**
+	 * Where the visitor goes after sending the form.
+	 *
+	 * @param string $form_id The form's public id.
+	 * @param string $page    The page the form says it was drawn on.
+	 * @param string $from    The page the browser came from (this site only), '' when unknown.
+	 * @param bool   $sent    Whether Zinn® took the sign-up.
+	 */
+	public static function return_url( string $form_id, string $page, string $from, bool $sent ): string {
+		$back = '' !== $from ? $from : wp_validate_redirect( $page, home_url( '/' ) );
+		$back = remove_query_arg( array( self::ARG, self::RETRY ), (string) preg_replace( '/#.*$/', '', $back ) );
+		$args = array( self::ARG => $form_id );
+		if ( ! $sent ) {
+			$args[ self::RETRY ] = '1';
+		}
+		return add_query_arg( $args, $back ) . '#' . self::anchor( $form_id );
 	}
 
 	/**
@@ -308,7 +442,7 @@ final class Zinn_Campaigns_Forms {
 	 */
 	public static function handle(): void {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- see the docblock: the signed zc_token is this handler's check.
-		$form_id = isset( $_POST['zc_form'] ) ? (string) preg_replace( '/[^A-Za-z0-9_-]/', '', sanitize_text_field( wp_unslash( $_POST['zc_form'] ) ) ) : '';
+		$form_id = isset( $_POST['zc_form'] ) ? self::clean_id( sanitize_text_field( wp_unslash( (string) $_POST['zc_form'] ) ) ) : '';
 		$ts      = isset( $_POST['zc_ts'] ) ? absint( wp_unslash( $_POST['zc_ts'] ) ) : 0;
 		$token   = isset( $_POST['zc_token'] ) ? sanitize_text_field( wp_unslash( $_POST['zc_token'] ) ) : '';
 		$email   = isset( $_POST['zc_email'] ) ? sanitize_email( wp_unslash( $_POST['zc_email'] ) ) : '';
@@ -316,23 +450,35 @@ final class Zinn_Campaigns_Forms {
 		$trap    = isset( $_POST['zc_website'] ) ? sanitize_text_field( wp_unslash( $_POST['zc_website'] ) ) : '';
 		$page    = isset( $_POST['zc_page'] ) ? esc_url_raw( wp_unslash( $_POST['zc_page'] ) ) : '';
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
-		$back = wp_validate_redirect( $page, home_url( '/' ) );
+		$sent = false;
 		if ( self::accept( $form_id, $ts, $token, $email, $consent, $trap ) ) {
-			Zinn_Campaigns_Api::call(
+			list( $status, $answer ) = Zinn_Campaigns_Api::call(
 				'POST',
 				'/v1/store-connect/forms',
 				array(
 					'form_id'     => $form_id,
 					'email'       => $email,
-					'source_page' => $back,
+					'source_page' => wp_validate_redirect( $page, home_url( '/' ) ),
 					'client_ip'   => self::client_ip(),
 					'user_agent'  => isset( $_SERVER['HTTP_USER_AGENT'] ) ? substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ), 0, 500 ) : '',
 				)
 			);
+			$sent                    = self::taken( $status, $answer );
 		}
-		// Every outcome reads the same to the visitor (no oracle), except a broken form.
-		wp_safe_redirect( add_query_arg( 'zc_form', $form_id, $back ) );
-		exit;
+		// ⛔ "Thank you" only when Zinn® took it. The other answer never says whether an address is
+		// already on the list: Zinn® answers those exactly like a new one.
+		self::send_back( $sent );
+	}
+
+	/**
+	 * Whether Zinn®'s answer means the sign-up was taken (a form that is switched off answers
+	 * `closed`, and an outage has no answer at all).
+	 *
+	 * @param int   $status The HTTP status, 0 when nothing answered.
+	 * @param array $answer The decoded answer.
+	 */
+	public static function taken( int $status, array $answer ): bool {
+		return $status >= 200 && $status < 300 && 'closed' !== ( $answer['result'] ?? '' );
 	}
 
 	/**

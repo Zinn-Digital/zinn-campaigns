@@ -364,3 +364,7 @@ msgstr "Përditësimi nuk mund të shkarkohej nga shërbimi i përditësimeve t�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Përditësimi i shkarkuar nuk kaloi kontrollin e integritetit dhe nuk u instalua."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Regjistrimi juaj nuk u krye. Ju lutemi plotësoni formularin edhe një herë."

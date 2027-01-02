@@ -364,3 +364,7 @@ msgstr "Sasisho halikuweza kupakuliwa kutoka kwa huduma ya kusasisha ya Zinn® (
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Sasisho lililopakuliwa limeshindwa kukaguliwa uadilifu wake na halijasakinishwa."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Usajili wako haukufaulu. Tafadhali jaza fomu hiyo tena mara moja."

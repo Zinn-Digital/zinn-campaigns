@@ -364,3 +364,7 @@ msgstr "Δεν ήταν δυνατή η λήψη της ενημέρωσης α�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Η ληφθείσα ενημέρωση απέτυχε στον έλεγχο ακεραιότητας και δεν εγκαταστάθηκε."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Η εγγραφή σας δεν ολοκληρώθηκε. Παρακαλούμε συμπληρώστε τη φόρμα άλλη μία φορά."

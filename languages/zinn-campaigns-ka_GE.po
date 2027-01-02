@@ -364,3 +364,7 @@ msgstr "განახლების ჩამოტვირთვა ვე�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "ჩამოტვირთულმა განახლებამ ვერ გაიარა მთლიანობის შემოწმება და არ დაინსტალირდა."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "თქვენი რეგისტრაცია ვერ მოხერხდა. გთხოვთ, შეავსოთ ფორმა კიდევ ერთხელ."

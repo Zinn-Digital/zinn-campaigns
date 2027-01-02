@@ -364,3 +364,7 @@ msgstr "Ba a iya sauke sabuntawar daga sabis ɗin sabuntawa na Zinn® (%s) ba. S
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Sabuntawar da aka saukar ta gaza wajen binciken inganci kuma ba a shigar da ita ba."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Yin rajistarka bai tafi ba. Da fatan za a sake cika fom ɗin sau ɗaya."

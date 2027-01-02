@@ -364,3 +364,7 @@ msgstr "Zinn® నవీకరణ సేవ (%s) నుండి నవీకర
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "డౌన్‌లోడ్ చేసిన అప్‌డేట్ సమగ్రత తనిఖీలో విఫలమైంది మరియు ఇన్‌స్టాల్ చేయబడలేదు."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "మీ సైన్-అప్ పూర్తి కాలేదు. దయచేసి ఫారమ్‌ను మరోసారి పూరించండి."

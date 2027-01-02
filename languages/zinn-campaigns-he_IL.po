@@ -364,3 +364,7 @@ msgstr "לא ניתן היה להוריד את העדכון משירות העד�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "העדכון שהורד נכשל בבדיקת השלמות ולא הותקן."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "ההרשמה שלך לא עברה בהצלחה. נא למלא את הטופס פעם נוספת."

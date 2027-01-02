@@ -364,3 +364,7 @@ msgstr "Kemas kini tidak dapat dimuat turun daripada perkhidmatan kemas kini Zin
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Kemas kini yang dimuat turun gagal dalam pemeriksaan integriti dan tidak dipasang."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Pendaftaran anda tidak berjaya. Sila isi borang sekali lagi."

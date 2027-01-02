@@ -364,3 +364,7 @@ msgstr "Hindi ma-download ang update mula sa serbisyo sa pag-update ng Zinn® (%
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "Bumagsak sa pagsusuri ng integridad ang na-download na update at hindi ito na-install."
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "Hindi natuloy ang iyong pag-sign up. Pakipunan muli ang form."

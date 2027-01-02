@@ -364,3 +364,7 @@ msgstr "အပ်ဒိတ်ကို Zinn® အပ်ဒိတ်ဝန်ဆ�
 #: includes/class-zinn-campaigns-updater.php:330
 msgid "The downloaded update failed its integrity check and was not installed."
 msgstr "ဒေါင်းလုဒ်လုပ်ထားသော အပ်ဒိတ်သည် ခိုင်မာမှုစစ်ဆေးခြင်း မအောင်မြင်သဖြင့် ထည့်သွင်းခြင်း မပြုခဲ့ပါ။"
+
+#: includes/class-zinn-campaigns-forms.php:305
+msgid "Your sign-up did not go through. Please fill in the form once more."
+msgstr "သင့်အကောင့်ဖွင့်ခြင်း မအောင်မြင်ပါ။ ကျေးဇူးပြု၍ ဖောင်ကို နောက်တစ်ကြိမ် ထပ်ဖြည့်ပေးပါ။"
